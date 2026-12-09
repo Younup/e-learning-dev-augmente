@@ -1,0 +1,31 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.prio-high {
+  color: #b00020;
+  font-weight: 600;
+}
+
+.prio-medium {
+  color: #b26a00;
+}
+
+.prio-low {
+  color: #556;
+}

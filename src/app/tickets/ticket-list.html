@@ -1,0 +1,55 @@
+<section class="tickets">
+  <h2>Tickets</h2>
+
+  <div class="filters">
+    <label>
+      <input
+        type="checkbox"
+        data-testid="filter-mine"
+        [checked]="mineOnly()"
+        (change)="onMineChange($event)"
+      />
+      Mes tickets
+    </label>
+    <label>
+      <input
+        type="checkbox"
+        data-testid="filter-hide-done"
+        [checked]="hideDone()"
+        (change)="onHideDoneChange($event)"
+      />
+      Masquer les terminés
+    </label>
+  </div>
+
+  @if (loading()) {
+    <p data-testid="loading">Chargement…</p>
+  } @else if (visibleTickets().length === 0) {
+    <p data-testid="empty-state">Aucun ticket à afficher.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Titre</th>
+          <th>Statut</th>
+          <th>Priorité</th>
+          <th>Assigné à</th>
+          <th>Créé le</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (ticket of visibleTickets(); track $index) {
+          <tr data-testid="ticket-row">
+            <td>{{ ticket.id }}</td>
+            <td>{{ ticket.title }}</td>
+            <td>{{ statusLabel(ticket.status) }}</td>
+            <td [class]="'prio-' + ticket.priority">{{ ticket.priority }}</td>
+            <td>{{ ticket.assignee ?? '—' }}</td>
+            <td>{{ ticket.createdAt | date: 'dd/MM/yyyy' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>
